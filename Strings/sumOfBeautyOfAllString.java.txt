@@ -1,0 +1,53 @@
+BRUTE
+public int beautySum(String s) {
+        int sum=0;
+        for(int i=0;i<s.length();i++){
+            for(int j=i;j<s.length();j++){
+                int freq[]=new int[26];
+                for(int k=i;k<=j;k++){
+                    freq[s.charAt(k)-'a']++;
+                }
+                int min=Integer.MAX_VALUE;
+                int max=0;
+                for(int k=0;k<26;k++){
+                    if(freq[k]>0){
+                        max=Math.max(max,freq[k]);
+                        min=Math.min(min,freq[k]);
+                    }
+                }
+                sum+=max-min;
+            }
+        }
+        return sum;
+    }
+
+
+BETTER,OPTIMAL
+public int getMinCount(int freq[]){
+        int minCount=Integer.MAX_VALUE;
+        for(int i=0;i<26;i++){
+            if(freq[i]!=0){
+                minCount=Math.min(minCount,freq[i]);
+            }
+        }
+        return minCount;
+    }
+    public int getMaxCount(int freq[]){
+        int maxCount=0;
+        for(int i=0;i<26;i++){
+            maxCount=Math.max(maxCount,freq[i]);
+        }
+        return maxCount;
+    }
+    public int beautySum(String s) {
+        int sum=0;
+        for(int i=0;i<s.length();i++){
+            int freq[]=new int[26];
+            for(int j=i;j<s.length();j++){
+                freq[s.charAt(j)-'a']++;
+                int beauty=getMaxCount(freq)-getMinCount(freq);
+                sum+=beauty;
+            }
+        }
+        return sum;
+    }
