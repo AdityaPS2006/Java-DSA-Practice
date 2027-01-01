@@ -1,0 +1,42 @@
+BRUTE
+HashMap<Integer,Integer> map=new HashMap<>();
+        int n=nums.length;
+        for(int i=0;i<nums.length;i++){
+            if(map.containsKey(nums[i])){
+                map.put(nums[i],map.get(nums[i])+1);
+            }else{
+                map.put(nums[i],1);
+            }
+        }
+        for(int key:map.keySet()){
+            if(map.get(key)>n/2){
+                return key;
+            }
+        }
+        return -1;
+
+
+OPTIMAL
+int cnt=0;
+        int ele=0;
+        int n=nums.length;
+        for(int i=0;i<n;i++){
+            if(cnt==0){
+                ele=nums[i];
+                cnt++;
+            }else if(ele==nums[i]){
+                cnt++;
+            }else{
+                cnt--;
+            }
+        }
+        int cnt1=0;
+        for(int i=0;i<n;i++){
+            if(ele==nums[i]){
+               cnt1++;
+            }
+            if(cnt1>n/2){
+            return nums[i];
+        }
+        }
+        return -1;
