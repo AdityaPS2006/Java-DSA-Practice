@@ -1,0 +1,32 @@
+BRUTE
+int maxProduct=0;
+        int n=nums.length;
+        if(n==1){
+            return nums[0];
+        }
+        for(int i=0;i<n;i++){
+            int product=1;
+            for(int j=i;j<n;j++){
+                product*=nums[j];
+                maxProduct=Math.max(product,maxProduct);
+            }
+        }
+        return maxProduct;
+
+
+OPTIMAL
+int maxiProduct=Integer.MIN_VALUE;
+        int n=arr.length;
+        int pref=1;
+        int suff=1;
+        for(int i=0;i<n;i++){
+            if(pref==0){
+                pref=1;
+            }if(suff==0){
+                suff=1;
+            }
+            pref*=arr[i];
+            suff*=arr[n-i-1];
+            maxiProduct=Math.max(maxiProduct,Math.max(pref,suff));
+        }
+        return maxiProduct;
